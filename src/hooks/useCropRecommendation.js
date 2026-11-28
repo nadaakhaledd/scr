@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { findCropProfile } from '../data/crops'
+import { SAMPLE_READINGS } from '../data/sampleReadings'
 import {
   FEATURES,
   emptyValues,
@@ -8,19 +9,9 @@ import {
   validateAll,
   validateFeature,
 } from '../data/features'
-import { useApiStatus } from './useApiStatus'
 import { requestCropRecommendation } from '../services/predict'
 
-function holdLoadingState(started, minimum = 700) {
-  const remaining = minimum - (Date.now() - started)
-  if (remaining <= 0) return Promise.resolve()
-  return new Promise((resolve) => {
-    setTimeout(resolve, remaining)
-  })
-}
-
 export function useCropRecommendation() {
-  const { refresh } = useApiStatus()
   const [values, setValues] = useState(emptyValues)
   const [errors, setErrors] = useState({})
   const [attempted, setAttempted] = useState(false)
@@ -79,7 +70,6 @@ export function useCropRecommendation() {
     }
 
     const payload = toPredictionPayload(values)
-    const started = Date.now()
     setStatus('loading')
     setErrorMessage('')
     setErrorCode('')
@@ -87,7 +77,6 @@ export function useCropRecommendation() {
 
     try {
       const prediction = await requestCropRecommendation(payload)
-      await holdLoadingState(started)
       const profile = findCropProfile(prediction.crop)
       setResult({
         cropName: profile?.name || prediction.crop,
@@ -100,13 +89,10 @@ export function useCropRecommendation() {
       })
       setStatus('success')
     } catch (error) {
-      await holdLoadingState(started)
       setResult(null)
       setErrorMessage(error.message || 'The prediction service could not be reached.')
       setErrorCode(error.code || 'API_ERROR')
       setStatus('error')
-    } finally {
-      refresh()
     }
   }
 
@@ -118,6 +104,22 @@ export function useCropRecommendation() {
     setResult(null)
     setErrorMessage('')
     setErrorCode('')
+  }
+
+  function generateValues() {
+    const current = JSON.stringify(values)
+    const choices = SAMPLE_READINGS.filter((sample) => JSON.stringify(sample) !== current)
+    const pool = choices.length > 0 ? choices : SAMPLE_READINGS
+    const sample = pool[Math.floor(Math.random() * pool.length)]
+    setValues({ ...sample })
+    setErrors({})
+    setAttempted(false)
+    setErrorMessage('')
+    setErrorCode('')
+    if (status === 'error') {
+      setStatus('idle')
+      setResult(null)
+    }
   }
 
   function prepareAnother() {
@@ -141,6 +143,7 @@ export function useCropRecommendation() {
     handleBlur,
     handleSubmit,
     clearAll,
+    generateValues,
     prepareAnother,
   }
 }

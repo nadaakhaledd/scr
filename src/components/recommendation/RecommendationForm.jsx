@@ -1,6 +1,7 @@
-import { LoaderCircle, RotateCcw, TriangleExclamationPoint } from 'lucide-react'
-import { FEATURES, FEATURE_GROUPS, getFeature } from '../../data/features'
-import Button from '../ui/Button'
+import { LoaderCircle, RotateCcw } from 'lucide-react'
+import { FEATURE_GROUPS, getFeature } from '../../data/features'
+import { Button } from '@/components/ui/button'
+import { Card, CardFooter } from '@/components/ui/card'
 import FeatureField from './FeatureField'
 
 export default function RecommendationForm({
@@ -8,50 +9,32 @@ export default function RecommendationForm({
   errors,
   attempted,
   status,
-  completedCount,
   handleChange,
   handleBlur,
   handleSubmit,
   clearAll,
+  generateValues,
 }) {
   const loading = status === 'loading'
   const errorCount = Object.keys(errors).length
-  const progress = Math.round((completedCount / FEATURES.length) * 100)
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      aria-busy={loading}
-      className="rounded-2xl border border-beige bg-paper p-5 sm:p-7"
-    >
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl text-canopy">Field measurements</h2>
-          <p className="mt-1 text-sm text-soil">All seven values are required. Units sit inside each field.</p>
-        </div>
-        <p className="numeric text-sm font-medium text-leaf">
-          {completedCount} of {FEATURES.length} entered
-        </p>
-      </div>
-      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-sand" aria-hidden="true">
-        <div className="h-full rounded-full bg-sprout transition-all duration-300" style={{ width: `${progress}%` }} />
-      </div>
-      <p className="sr-only">Form progress: {completedCount} of {FEATURES.length} fields have a value.</p>
+    <form onSubmit={handleSubmit} noValidate aria-busy={loading}>
+      <Card className="gap-0 bg-background py-0 shadow-[0_10px_28px_-18px_oklch(0.24_0.05_168/0.35)] ring-border">
+        {attempted && errorCount > 0 ? (
+          <p className="mx-4 mt-4 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
+            Review the highlighted measurements before requesting a recommendation.
+          </p>
+        ) : null}
 
-      {attempted && errorCount > 0 ? (
-        <div className="mt-5 flex gap-3 rounded-2xl border border-clay/20 bg-[#F8F1EC] px-4 py-3 text-sm text-clay" role="alert">
-          <TriangleExclamationPoint className="mt-0.5 shrink-0" size={18} aria-hidden="true" />
-          <p>Review the highlighted measurements before requesting a recommendation.</p>
-        </div>
-      ) : null}
-
-      <div className="mt-6 space-y-7">
         {FEATURE_GROUPS.map((group) => (
-          <fieldset key={group.id} className="space-y-4">
-            <legend className="text-xl text-canopy">{group.title}</legend>
-            <p className="-mt-2 text-sm text-soil">{group.description}</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+          <section key={group.id} aria-labelledby={`group-${group.id}`}>
+            <header className="border-b px-4 py-3">
+              <h2 id={`group-${group.id}`} className="text-sm font-medium">
+                {group.title}
+              </h2>
+            </header>
+            <div className="grid gap-4 p-4 sm:grid-cols-2">
               {group.keys.map((key) => (
                 <FeatureField
                   key={key}
@@ -64,20 +47,24 @@ export default function RecommendationForm({
                 />
               ))}
             </div>
-          </fieldset>
+          </section>
         ))}
-      </div>
-
-      <div className="mt-7 flex flex-col-reverse gap-3 border-t border-sand pt-5 sm:flex-row sm:justify-end">
-        <Button type="button" variant="secondary" onClick={clearAll} disabled={loading}>
-          <RotateCcw size={16} aria-hidden="true" />
-          Clear all
-        </Button>
-        <Button type="submit" disabled={loading}>
-          {loading ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : null}
-          {loading ? 'Contacting prediction service…' : 'Get recommendation'}
-        </Button>
-      </div>
+        <CardFooter className="justify-between gap-2 bg-background">
+          <Button type="button" variant="secondary" onClick={generateValues} disabled={loading}>
+            Generate values
+          </Button>
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button type="button" variant="secondary" onClick={clearAll} disabled={loading}>
+              <RotateCcw data-icon="inline-start" />
+              Clear all
+            </Button>
+            <Button type="submit" disabled={loading}>
+              {loading ? <LoaderCircle className="animate-spin" data-icon="inline-start" /> : null}
+              {loading ? 'Contacting prediction service…' : 'Get recommendation'}
+            </Button>
+          </div>
+        </CardFooter>
+      </Card>
     </form>
   )
 }

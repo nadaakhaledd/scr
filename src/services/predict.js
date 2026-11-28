@@ -2,7 +2,6 @@ const DEFAULT_API_BASE = 'http://localhost:5050'
 
 export const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE).replace(/\/$/, '')
 export const PREDICT_PATH = '/predict'
-export const HEALTH_PATH = '/health'
 
 export class PredictionError extends Error {
   constructor(message, code) {
@@ -132,23 +131,6 @@ export async function requestCropRecommendation(payload) {
     throw unreachable(
       'The Flask prediction service is not reachable, so no crop was recommended. Start the API, then submit these measurements again.',
     )
-  } finally {
-    clearTimeout(timeout)
-  }
-}
-
-export async function checkApiHealth() {
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 4000)
-  try {
-    const response = await fetch(apiUrl(HEALTH_PATH), {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    })
-    return response.ok
-  } catch {
-    return false
   } finally {
     clearTimeout(timeout)
   }
