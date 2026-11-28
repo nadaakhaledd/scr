@@ -3,9 +3,8 @@ export const FEATURES = [
     key: 'N',
     apiKey: 'N',
     label: 'Nitrogen',
-    symbol: 'N',
     unit: 'kg/ha',
-    placeholder: 'e.g. 90',
+    placeholder: 'Enter nitrogen value',
     min: 0,
     max: 200,
     hint: 'Available nitrogen from the soil test, between 0 and 200 kg/ha.',
@@ -14,9 +13,8 @@ export const FEATURES = [
     key: 'P',
     apiKey: 'P',
     label: 'Phosphorus',
-    symbol: 'P',
     unit: 'kg/ha',
-    placeholder: 'e.g. 42',
+    placeholder: 'Enter phosphorus value',
     min: 0,
     max: 200,
     hint: 'Available phosphorus from the soil test, between 0 and 200 kg/ha.',
@@ -25,9 +23,8 @@ export const FEATURES = [
     key: 'K',
     apiKey: 'K',
     label: 'Potassium',
-    symbol: 'K',
     unit: 'kg/ha',
-    placeholder: 'e.g. 43',
+    placeholder: 'Enter potassium value',
     min: 0,
     max: 250,
     hint: 'Available potassium from the soil test, between 0 and 250 kg/ha.',
@@ -36,9 +33,8 @@ export const FEATURES = [
     key: 'ph',
     apiKey: 'ph',
     label: 'pH Value',
-    symbol: 'pH',
     unit: '',
-    placeholder: 'e.g. 6.5',
+    placeholder: 'Enter pH value',
     min: 0,
     max: 14,
     hint: 'Soil pH on the 0 to 14 scale. 7 is neutral.',
@@ -47,9 +43,8 @@ export const FEATURES = [
     key: 'temperature',
     apiKey: 'temperature',
     label: 'Temperature',
-    symbol: '°C',
     unit: '°C',
-    placeholder: 'e.g. 26.5',
+    placeholder: 'Enter temperature value',
     min: 0,
     max: 55,
     hint: 'Average air temperature for the season, between 0 and 55 °C.',
@@ -58,9 +53,8 @@ export const FEATURES = [
     key: 'humidity',
     apiKey: 'humidity',
     label: 'Humidity',
-    symbol: '%',
     unit: '%',
-    placeholder: 'e.g. 80',
+    placeholder: 'Enter humidity value',
     min: 0,
     max: 100,
     hint: 'Relative humidity from 0% to 100%.',
@@ -69,9 +63,8 @@ export const FEATURES = [
     key: 'rainfall',
     apiKey: 'rainfall',
     label: 'Rainfall',
-    symbol: 'mm',
     unit: 'mm',
-    placeholder: 'e.g. 110',
+    placeholder: 'Enter rainfall value',
     min: 0,
     max: 400,
     hint: 'Rainfall for the period the model should consider, between 0 and 400 mm.',
@@ -101,20 +94,11 @@ const NUMBER_PATTERN = /^-?(?:\d+\.?\d*|\.\d+)$/
 
 export function validateFeature(feature, raw) {
   const value = String(raw ?? '').trim()
-  if (!value) {
-    return `${feature.label} is required.`
-  }
-  if (value.length > 10 || !NUMBER_PATTERN.test(value)) {
-    return `${feature.label} must be a number${feature.unit ? ` in ${feature.unit}` : ''}.`
-  }
+  if (!value) return 'required'
+  if (value.length > 10 || !NUMBER_PATTERN.test(value)) return 'invalid'
   const number = Number(value)
-  if (!Number.isFinite(number)) {
-    return `${feature.label} must be a number${feature.unit ? ` in ${feature.unit}` : ''}.`
-  }
-  if (number < feature.min || number > feature.max) {
-    const unit = feature.unit ? ` ${feature.unit}` : ''
-    return `${feature.label} must be between ${feature.min} and ${feature.max}${unit}.`
-  }
+  if (!Number.isFinite(number)) return 'invalid'
+  if (number < feature.min || number > feature.max) return 'range'
   return ''
 }
 

@@ -120,6 +120,7 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 :root {
+  color-scheme: light;
   /* Mint actions on the pale page. Borders stay soft. */
   --background: oklch(0.982 0.018 155.826);
   --foreground: oklch(0.24 0.05 168);
@@ -155,36 +156,6 @@ input[type="number"]::-webkit-inner-spin-button {
   --sidebar-ring: oklch(0.627 0.194 149.214);
 }
 
-.dark {
-  --background: oklch(0.266 0.065 152.934);
-  --foreground: oklch(0.982 0.018 155.826);
-  --card: oklch(0.393 0.095 152.535);
-  --card-foreground: oklch(0.982 0.018 155.826);
-  --popover: oklch(0.393 0.095 152.535);
-  --popover-foreground: oklch(0.982 0.018 155.826);
-  --primary: oklch(0.84 0.11 168);
-  --primary-foreground: oklch(0.24 0.05 168);
-  --secondary: oklch(0.448 0.119 151.328);
-  --secondary-foreground: oklch(0.982 0.018 155.826);
-  --muted: oklch(0.393 0.095 152.535);
-  --muted-foreground: oklch(0.871 0.15 154.449);
-  --accent: oklch(0.448 0.119 151.328);
-  --accent-foreground: oklch(0.982 0.018 155.826);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.448 0.119 151.328);
-  --input: oklch(0.448 0.119 151.328);
-  --ring: oklch(0.792 0.209 151.711);
-  --chart-1: oklch(0.792 0.209 151.711);
-  --chart-2: oklch(0.627 0.194 149.214);
-  --chart-3: oklch(0.871 0.15 154.449);
-  --chart-4: oklch(0.527 0.154 150.069);
-  --chart-5: oklch(0.448 0.119 151.328);
-  --sidebar: oklch(0.266 0.065 152.934);
-  --sidebar-foreground: oklch(0.982 0.018 155.826);
-  --sidebar-primary: oklch(0.792 0.209 151.711);
-  --sidebar-primary-foreground: oklch(0.266 0.065 152.934);
-  --sidebar-accent: oklch(0.393 0.095 152.535);
-  --sidebar-accent-foreground: oklch(0.982 0.018 155.826);
-  --sidebar-border: oklch(0.448 0.119 151.328);
-  --sidebar-ring: oklch(0.792 0.209 151.711);
+html[lang='ar'] {
+  --font-sans: 'Segoe UI', Tahoma, sans-serif;
 }

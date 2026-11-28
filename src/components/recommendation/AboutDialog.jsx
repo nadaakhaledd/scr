@@ -1,31 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { ClipboardList, Expand, FlaskConical, ShieldCheck, Shrink, Sprout, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { FEATURES } from '../../data/features'
+import { useLocale } from '../../i18n/locale'
+import FeatureGuideArt from './FeatureGuideArt'
 
-const STEPS = [
-  {
-    icon: ClipboardList,
-    title: 'Enter the measurements',
-    body: 'Add nitrogen, phosphorus, potassium, temperature, humidity, pH, and rainfall.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Check the ranges',
-    body: 'The form accepts a value only when it sits inside that measurement’s allowed range.',
-  },
-  {
-    icon: FlaskConical,
-    title: 'Ask the model',
-    body: 'Flask sends the seven readings to a Random Forest trained on 22 real crops.',
-  },
-  {
-    icon: Sprout,
-    title: 'Read the crop',
-    body: 'The page shows the crop the model returned, along with the measurements you sent.',
-  },
-]
+const STEP_ICONS = [ClipboardList, ShieldCheck, FlaskConical, Sprout]
 
-const TEAM_NAME = 'Grove Lab'
+function StepIcon({ index }) {
+  const Icon = STEP_ICONS[index]
+  return <Icon className="size-4" aria-hidden="true" />
+}
 
 const TEAM = [
   { name: 'Lina Haddad', role: 'Project lead', shirt: '#2f7d52', hair: '#3a2a22', skin: '#f0c7a8' },
@@ -42,6 +28,11 @@ const TEAM = [
 export default function AboutDialog({ open, onClose }) {
   const dialogRef = useRef(null)
   const [expanded, setExpanded] = useState(false)
+  const [tab, setTab] = useState('about')
+  const { locale, t, raw } = useLocale()
+  const steps = raw('aboutDialog.steps')
+  const roles = raw('aboutDialog.roles')
+  const title = tab === 'about' ? t('aboutDialog.title') : t('fieldsDialog.title')
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -51,13 +42,16 @@ export default function AboutDialog({ open, onClose }) {
   }, [open])
 
   useEffect(() => {
-    if (!open) setExpanded(false)
+    if (!open) {
+      setExpanded(false)
+      setTab('about')
+    }
   }, [open])
 
   return (
     <dialog
       ref={dialogRef}
-      aria-labelledby="about-title"
+      aria-labelledby="about-dialog-title"
       style={
         expanded
           ? {
@@ -83,79 +77,116 @@ export default function AboutDialog({ open, onClose }) {
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b bg-card px-4 py-3">
-        <h2 id="about-title" className="text-lg font-semibold tracking-tight">
-          About this project
+      <Tabs dir={locale === 'ar' ? 'rtl' : 'ltr'} value={tab} onValueChange={setTab} className="gap-0">
+      <header className="sticky top-0 z-10 border-b bg-card">
+        <h2 id="about-dialog-title" className="sr-only">
+          {title}
         </h2>
-        <Button
-          type="button"
-          variant="secondary"
-          size="icon"
-          aria-label={expanded ? 'Shrink to popup' : 'Expand to full screen'}
-          onClick={() => setExpanded((value) => !value)}
-        >
-          {expanded ? <Shrink /> : <Expand />}
-        </Button>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
+          <span aria-hidden="true" />
+          <TabsList aria-label={t('aboutDialog.tabs')}>
+            <TabsTrigger value="about" className="px-3">
+              {t('about')}
+            </TabsTrigger>
+            <TabsTrigger value="fields" className="px-3">
+              {t('fields')}
+            </TabsTrigger>
+          </TabsList>
+          <div className="justify-self-end">
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon"
+              aria-label={expanded ? t('shrink') : t('expand')}
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? <Shrink /> : <Expand />}
+            </Button>
+          </div>
+        </div>
       </header>
 
       <div className={`grid gap-6 px-4 py-4 ${expanded ? 'mx-auto w-full max-w-3xl' : ''}`}>
-        <AboutHero />
-        <div className="grid gap-3 text-sm leading-relaxed text-muted-foreground">
-          <p>Smart Crop Recommendation System suggests a crop from seven soil and weather measurements.</p>
-          <p>
-            The browser does not invent a crop. If the prediction service is unavailable, the page tells you
-            instead of guessing.
-          </p>
-        </div>
-
-        <section aria-labelledby="about-steps">
-          <h3 id="about-steps" className="text-sm font-semibold text-foreground">
-            How it works
-          </h3>
-          <ol className="mt-3 grid gap-3">
-            {STEPS.map((step, index) => (
-              <li key={step.title} className="flex gap-3 rounded-lg bg-background p-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-                  <step.icon className="size-4" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-foreground">
-                    <span className="mr-2 tabular-nums text-muted-foreground">{index + 1}</span>
-                    {step.title}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-labelledby="about-team">
-          <div className="flex items-center gap-2">
-            <Users className="size-4 text-foreground" aria-hidden="true" />
-            <h3 id="about-team" className="text-sm font-semibold text-foreground">
-              {TEAM_NAME}
-            </h3>
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">The nine people building this project.</p>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {TEAM.map((member) => (
-              <li key={member.name} className="flex items-center gap-3 rounded-lg bg-background p-2">
-                <Portrait member={member} />
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-foreground">{member.name}</p>
-                  <p className="truncate text-xs text-muted-foreground">{member.role}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <TabsContent value="about" className="grid gap-6">
+            <AboutHero />
+            <div className="grid gap-3 text-sm leading-relaxed text-muted-foreground">
+              <p>{t('aboutDialog.intro')}</p>
+              <p>{t('aboutDialog.honest')}</p>
+            </div>
+            <section aria-labelledby="about-steps">
+              <h3 id="about-steps" className="text-sm font-semibold text-foreground">
+                {t('aboutDialog.how')}
+              </h3>
+              <ol className="mt-3 grid gap-3">
+                {steps.map((step, index) => (
+                  <li key={step[0]} className="flex gap-3 rounded-lg bg-background p-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
+                      <StepIcon index={index} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-foreground">
+                        <span className="me-2 tabular-nums text-muted-foreground">{index + 1}</span>
+                        {step[0]}
+                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step[1]}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section aria-labelledby="about-team">
+              <div className="flex items-center gap-2">
+                <Users className="size-4 text-foreground" aria-hidden="true" />
+                <h3 id="about-team" className="text-sm font-semibold text-foreground">
+                  {t('aboutDialog.team')}
+                </h3>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">{t('aboutDialog.teamNote')}</p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {TEAM.map((member, index) => (
+                  <li key={member.name} className="flex items-center gap-3 rounded-lg bg-background p-2">
+                    <Portrait member={member} />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-foreground">{member.name}</p>
+                      <p className="truncate text-xs text-muted-foreground">{roles[index]}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+        </TabsContent>
+        <TabsContent value="fields" className="grid gap-6">
+            <p className="text-sm leading-relaxed text-muted-foreground">{t('fieldsDialog.intro')}</p>
+            <ul className="grid gap-3">
+              {FEATURES.map((feature) => {
+                const unit = t(`features.${feature.key}.unit`)
+                return (
+                  <li key={feature.key} className="grid gap-3 overflow-hidden rounded-lg bg-background p-3">
+                    <FeatureGuideArt featureKey={feature.key} className="h-36 w-full rounded-lg" />
+                    <div>
+                      <p className="text-sm font-medium text-foreground">{t(`features.${feature.key}.label`)}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`features.${feature.key}.what`)}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`features.${feature.key}.when`)}</p>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {t('fieldsDialog.range', {
+                          min: feature.min,
+                          max: feature.max,
+                          unit: unit ? ` ${unit}` : '',
+                        })}
+                      </p>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+        </TabsContent>
       </div>
+      </Tabs>
 
       {expanded ? null : (
         <div className="sticky bottom-0 flex justify-end border-t bg-card px-4 py-3">
           <Button type="button" onClick={onClose}>
-            Close
+            {t('close')}
           </Button>
         </div>
       )}

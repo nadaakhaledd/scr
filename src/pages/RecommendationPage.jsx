@@ -1,22 +1,24 @@
 import { useEffect, useState } from 'react'
+import { Plus } from 'lucide-react'
 import GardenScene from '../components/art/GardenScene'
 import AboutDialog from '../components/recommendation/AboutDialog'
+import LanguageSelect from '../components/theme/LanguageSelect'
+import { useLocale } from '../i18n/locale'
 import RecommendationForm from '../components/recommendation/RecommendationForm'
 import ResultPanel from '../components/recommendation/ResultPanel'
 import { Button } from '@/components/ui/button'
-import { Progress } from '@/components/ui/progress'
 import { FEATURES } from '../data/features'
 import { useCropRecommendation } from '../hooks/useCropRecommendation'
 
 export default function RecommendationPage() {
+  const { t } = useLocale()
   const recommendation = useCropRecommendation()
-  const progress = Math.round((recommendation.completedCount / FEATURES.length) * 100)
   const showingResult = recommendation.status === 'success' && recommendation.result
   const [aboutOpen, setAboutOpen] = useState(false)
 
   useEffect(() => {
-    document.title = 'Smart Crop Recommendation System'
-  }, [])
+    document.title = t('documentTitle')
+  }, [t])
 
   return (
     <div className="relative min-h-svh bg-background text-foreground">
@@ -28,7 +30,7 @@ export default function RecommendationPage() {
           <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center px-4 py-3 sm:px-6">
             <div className="justify-self-start">
               <Button type="button" variant="secondary" onClick={recommendation.prepareAnother}>
-                Back
+                {t('back')}
               </Button>
             </div>
             <p className="max-w-[50vw] truncate text-center text-sm font-medium sm:max-w-sm">
@@ -36,22 +38,34 @@ export default function RecommendationPage() {
             </p>
             <div className="justify-self-end">
               <Button type="button" onClick={recommendation.clearAll}>
-                New
+                <Plus data-icon="inline-start" />
+                {t('new')}
               </Button>
             </div>
           </div>
         ) : (
           <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3 sm:px-6">
-            <p className="shrink-0 text-sm font-medium">Progress</p>
-            <Progress
-              value={progress}
-              aria-label="Form progress"
+            <p className="shrink-0 text-sm font-medium">{t('progress')}</p>
+            <div
+              className="flex min-w-0 flex-1 items-center gap-1.5"
+              role="progressbar"
+              aria-label={t('progressLabel')}
               aria-valuemin={0}
               aria-valuemax={FEATURES.length}
               aria-valuenow={recommendation.completedCount}
-            />
+            >
+              {FEATURES.map((feature) => {
+                const filled = String(recommendation.values[feature.key] ?? '').trim() !== ''
+                return (
+                  <span
+                    key={feature.key}
+                    className={`h-1 min-w-0 flex-1 rounded-full transition-colors duration-200 ${filled ? 'bg-[oklch(0.48_0.12_158)]' : 'bg-border'}`}
+                  />
+                )
+              })}
+            </div>
             <p className="shrink-0 text-sm font-medium tabular-nums">
-              {recommendation.completedCount} of {FEATURES.length}
+              {t('progressCount', { done: recommendation.completedCount, total: FEATURES.length })}
             </p>
           </div>
         )}
@@ -68,10 +82,13 @@ export default function RecommendationPage() {
         ) : (
           <>
             <div className="mb-6 flex items-center justify-between gap-3">
-              <h1 className="text-2xl font-semibold tracking-tight">Crop recommendation</h1>
-              <Button type="button" variant="secondary" onClick={() => setAboutOpen(true)}>
-                About
-              </Button>
+              <h1 className="text-2xl font-semibold tracking-tight">{t('pageTitle')}</h1>
+              <div className="flex shrink-0 items-center gap-2">
+                <Button type="button" variant="secondary" onClick={() => setAboutOpen(true)}>
+                  {t('about')}
+                </Button>
+                <LanguageSelect />
+              </div>
             </div>
             <RecommendationForm {...recommendation} />
             <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
