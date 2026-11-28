@@ -11,10 +11,10 @@ export default function ResultPanel({ status, result, errorMessage, errorCode, p
     <section
       id="recommendation-result"
       aria-live="polite"
-      className="overflow-hidden rounded-[28px] border border-beige bg-paper shadow-[0_18px_40px_-30px_rgba(16,38,31,0.55)]"
+      className="overflow-hidden rounded-2xl border border-beige bg-paper"
     >
       <div className="border-b border-sand px-5 py-4">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-leaf uppercase">Result</p>
+        <p className="text-sm font-medium text-leaf">Result</p>
         <h2 className="mt-1 text-2xl text-canopy">Recommendation</h2>
       </div>
 
@@ -74,8 +74,8 @@ function SuccessResult({ result, onAnother }) {
       <CropArtwork motif={motif} palette={palette} label={result.cropName} className="h-56 w-full" />
       <div className="space-y-4 px-5 py-5">
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-leaf uppercase">Recommended crop</p>
-          <h3 className="mt-1 text-3xl text-canopy">{result.cropName}</h3>
+          <p className="text-sm font-medium text-leaf">Recommended crop</p>
+          <h3 className="mt-1 text-4xl text-canopy">{result.cropName}</h3>
           {profile ? (
             <p className="mt-1 text-sm text-soil">
               <span className="italic">{profile.binomial}</span>
@@ -96,7 +96,7 @@ function SuccessResult({ result, onAnother }) {
 
         <div>
           {descriptionLabel ? (
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-soil uppercase">{descriptionLabel}</p>
+            <p className="text-sm font-medium text-soil">{descriptionLabel}</p>
           ) : null}
           <p className="mt-1 text-sm leading-relaxed text-ink">{description}</p>
         </div>
@@ -104,8 +104,8 @@ function SuccessResult({ result, onAnother }) {
         <dl className="grid grid-cols-2 gap-2">
           {FEATURES.map((feature) => (
             <div key={feature.key} className="rounded-xl bg-cream px-3 py-2">
-              <dt className="text-[11px] text-soil">{feature.label}</dt>
-              <dd className="text-sm font-medium text-canopy">
+              <dt className="text-sm text-soil">{feature.label}</dt>
+              <dd className="numeric text-sm font-medium text-canopy">
                 {result.payload[feature.apiKey]}
                 {feature.unit ? ` ${feature.unit}` : ''}
               </dd>

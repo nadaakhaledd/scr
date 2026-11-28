@@ -32,25 +32,25 @@ export default function FeatureField({ feature, value, error, onChange, onBlur, 
           onChange={(event) => onChange(feature.key, event.target.value)}
           onBlur={(event) => onBlur(feature.key, event.target.value)}
           onWheel={(event) => event.currentTarget.blur()}
-          className={`w-full rounded-2xl border bg-paper px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-soil/50 disabled:cursor-not-allowed disabled:bg-cream ${
+          className={`numeric min-h-12 w-full rounded-xl border bg-paper px-3.5 text-base text-ink outline-none transition-colors placeholder:text-soil/60 disabled:cursor-not-allowed disabled:bg-sand ${
             suffix ? 'pr-16' : ''
           } ${
             error
-              ? 'border-clay focus:border-clay focus:ring-4 focus:ring-clay/10'
-              : 'border-beige focus:border-sprout focus:ring-4 focus:ring-mist'
+              ? 'border-clay focus:border-clay'
+              : 'border-beige focus:border-sprout'
           }`}
         />
         {suffix ? (
-          <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-sand px-2 py-0.5 text-[11px] font-semibold text-soil">
+          <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-sm text-soil">
             {suffix}
           </span>
         ) : null}
       </div>
-      <p id={hintId} className="mt-1.5 text-xs leading-relaxed text-soil">
+      <p id={hintId} className="mt-1.5 text-sm leading-relaxed text-soil">
         {feature.hint}
       </p>
       {error ? (
-        <p id={errorId} role="alert" className="mt-1 text-xs font-medium text-clay">
+        <p id={errorId} role="alert" className="mt-1 text-sm font-medium text-clay">
           {error}
         </p>
       ) : null}

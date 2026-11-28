@@ -10,18 +10,16 @@ const NOTES = [
 
 export default function WelcomeBanner() {
   return (
-    <section className="relative overflow-hidden rounded-[28px] bg-canopy text-cream shadow-[0_24px_50px_-32px_rgba(16,38,31,0.9)]">
+    <section className="relative overflow-hidden rounded-2xl bg-canopy text-cream">
       <div className="absolute -top-16 -left-10 size-56 rounded-full bg-leaf/40" aria-hidden="true" />
       <div className="absolute right-0 bottom-0 size-72 rounded-full bg-forest/50" aria-hidden="true" />
       <div className="relative grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
         <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-mint uppercase">
-            Smart Crop Recommendation System
-          </p>
-          <h1 className="mt-3 max-w-xl text-4xl text-white sm:text-5xl">
+          <p className="text-sm font-medium text-mint">Smart Crop Recommendation System</p>
+          <h1 className="mt-2 max-w-xl text-4xl text-white">
             Recommend a crop from the soil and the season.
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-mist sm:text-base">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-mist">
             Record nitrogen, phosphorus, potassium, pH, temperature, humidity, and rainfall. This
             dashboard checks every value, then asks a Python Flask service which crop fits. Until
             that service answers, the result panel stays empty.
@@ -50,9 +48,7 @@ export default function WelcomeBanner() {
             </ButtonLink>
           </div>
         </div>
-        <div className="animate-float">
-          <FieldScene className="w-full" />
-        </div>
+        <FieldScene className="w-full" />
       </div>
     </section>
   )

@@ -5,7 +5,7 @@ import SectionHeading from '../ui/SectionHeading'
 
 export default function RecommendEntry() {
   return (
-    <section className="rounded-[28px] border border-beige bg-paper p-6 shadow-[0_18px_40px_-30px_rgba(16,38,31,0.55)] sm:p-8">
+    <section className="rounded-2xl border border-beige bg-paper p-6 sm:p-8">
       <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div>
           <SectionHeading

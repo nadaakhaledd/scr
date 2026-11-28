@@ -40,12 +40,12 @@ const EXAMPLE_RESPONSE = `{
 export default function AboutPage() {
   return (
     <div className="space-y-8">
-      <section className="rounded-[28px] bg-canopy px-6 py-8 text-cream sm:px-8 sm:py-10">
-        <p className="text-xs font-semibold tracking-[0.18em] text-mint uppercase">About project</p>
-        <h1 className="mt-3 max-w-3xl text-4xl text-white sm:text-5xl">
+      <section className="rounded-2xl bg-canopy px-6 py-8 text-cream sm:px-8 sm:py-10">
+        <p className="text-sm font-medium text-mint">About project</p>
+        <h1 className="mt-2 max-w-3xl text-4xl text-white">
           Soil and weather go in. Flask names the crop.
         </h1>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-mist sm:text-base">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-mist">
           Smart Crop Recommendation System sends seven measurements to a Python Flask API. A Random
           Forest trained on the crop dataset returns the crop name. This screen does not choose one
           itself.
@@ -54,8 +54,8 @@ export default function AboutPage() {
 
       <section className="grid gap-4 lg:grid-cols-4">
         {STEPS.map((step, index) => (
-          <article key={step.title} className="rounded-3xl border border-beige bg-paper p-5">
-            <p className="font-display text-3xl text-beige">{String(index + 1).padStart(2, '0')}</p>
+          <article key={step.title} className="rounded-2xl border border-beige bg-paper p-5">
+            <p className="numeric font-display text-3xl text-beige">{String(index + 1).padStart(2, '0')}</p>
             <h2 className="mt-3 text-xl text-canopy">{step.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-soil">{step.text}</p>
           </article>
@@ -72,7 +72,7 @@ export default function AboutPage() {
           {FEATURES.map((feature) => {
             const Icon = feature.icon
             return (
-              <article key={feature.key} className="rounded-3xl border border-beige bg-paper p-5">
+              <article key={feature.key} className="rounded-2xl border border-beige bg-paper p-5">
                 <span className="grid size-10 place-items-center rounded-xl bg-mist text-leaf">
                   <Icon size={18} aria-hidden="true" />
                 </span>
@@ -80,7 +80,7 @@ export default function AboutPage() {
                   {feature.label} <span className="text-soil">({feature.symbol})</span>
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-soil">{feature.about}</p>
-                <p className="mt-3 text-xs font-semibold tracking-wide text-leaf uppercase">
+                <p className="numeric mt-3 text-sm font-medium text-leaf">
                   {feature.min}–{feature.max} {feature.unit || 'pH'}
                 </p>
               </article>
@@ -89,7 +89,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="api-contract" className="rounded-[28px] border border-beige bg-paper p-6 sm:p-8">
+      <section id="api-contract" className="rounded-2xl border border-beige bg-paper p-6 sm:p-8">
         <SectionHeading
           eyebrow="Future integration"
           title="Contract for the Flask API."
@@ -97,12 +97,12 @@ export default function AboutPage() {
         />
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <article className="rounded-2xl bg-forest p-4 text-mist">
-            <p className="text-xs font-semibold tracking-[0.16em] text-mint uppercase">POST {PREDICT_PATH}</p>
+            <p className="text-sm font-medium text-mint">POST {PREDICT_PATH}</p>
             <p className="mt-2 text-sm text-white/75">Example payload. These numbers are not a recommendation.</p>
             <pre className="mt-3 overflow-x-auto font-mono text-xs leading-relaxed text-cream">{EXAMPLE_PAYLOAD}</pre>
           </article>
           <article className="rounded-2xl bg-cream p-4">
-            <p className="text-xs font-semibold tracking-[0.16em] text-leaf uppercase">Expected JSON</p>
+            <p className="text-sm font-medium text-leaf">Expected JSON</p>
             <p className="mt-2 text-sm text-soil">
               <code className="font-mono text-canopy">predicted_crop</code> is the crop name returned by the
               Random Forest at {API_BASE_URL}{PREDICT_PATH}.
@@ -116,7 +116,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="rounded-[28px] border border-beige bg-paper p-6 sm:p-8">
+      <section className="rounded-2xl border border-beige bg-paper p-6 sm:p-8">
         <h2 className="text-2xl text-canopy">Built with</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {STACK.map((item) => (

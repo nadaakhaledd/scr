@@ -32,15 +32,14 @@ export default function OverviewGrid() {
         {POINTS.map((point, index) => (
           <article
             key={point.title}
-            className="animate-rise rounded-3xl border border-beige bg-paper p-5 shadow-[0_18px_40px_-30px_rgba(16,38,31,0.55)]"
-            style={{ animationDelay: `${index * 80}ms` }}
+            className="rounded-2xl border border-beige bg-paper p-5"
           >
             <div className="flex items-center justify-between gap-3">
               <IconBadge icon={point.icon} />
               <span className="font-display text-2xl text-beige">{String(index + 1).padStart(2, '0')}</span>
             </div>
             <h3 className="mt-4 text-xl text-canopy">{point.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-soil">{point.text}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink">{point.text}</p>
           </article>
         ))}
       </div>

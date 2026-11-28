@@ -2,11 +2,9 @@ export default function SectionHeading({ eyebrow, title, description, as = 'h2' 
   const Title = as
   return (
     <div className="max-w-2xl">
-      {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-leaf">{eyebrow}</p>
-      ) : null}
-      <Title className={`${eyebrow ? 'mt-2' : ''} text-3xl text-canopy sm:text-4xl`}>{title}</Title>
-      {description ? <p className="mt-3 text-sm leading-relaxed text-soil sm:text-base">{description}</p> : null}
+      {eyebrow ? <p className="text-sm font-medium text-leaf">{eyebrow}</p> : null}
+      <Title className={`${eyebrow ? 'mt-1.5' : ''} text-3xl text-canopy`}>{title}</Title>
+      {description ? <p className="mt-2 text-base leading-relaxed text-soil">{description}</p> : null}
     </div>
   )
 }

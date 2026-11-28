@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
-  --color-forest: #10261f;
-  --color-canopy: #1b4332;
-  --color-leaf: #2d6a4f;
-  --color-sprout: #40916c;
-  --color-mint: #95d5b2;
-  --color-mist: #d8f3dc;
-  --color-cream: #f6f1e7;
-  --color-paper: #ffffff;
-  --color-sand: #efe6d4;
-  --color-beige: #e4d7c3;
-  --color-ink: #1c1915;
-  --color-soil: #5e564b;
-  --color-clay: #8c3a32;
+  --color-forest: oklch(0.27 0.035 160);
+  --color-canopy: oklch(0.36 0.06 160);
+  --color-leaf: oklch(0.42 0.07 160);
+  --color-sprout: oklch(0.52 0.09 158);
+  --color-mint: oklch(0.9 0.04 155);
+  --color-mist: oklch(0.95 0.025 155);
+  --color-cream: oklch(0.982 0.006 95);
+  --color-paper: oklch(0.995 0.003 95);
+  --color-sand: oklch(0.96 0.01 90);
+  --color-beige: oklch(0.9 0.016 85);
+  --color-ink: oklch(0.24 0.02 160);
+  --color-soil: oklch(0.4 0.018 70);
+  --color-clay: oklch(0.48 0.13 28);
 }
 
 html {
@@ -29,8 +29,11 @@ body {
   background-color: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #root {
@@ -42,14 +45,28 @@ h2,
 h3,
 legend {
   font-family: var(--font-display);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
-  background: #b7e4c7;
-  color: #10261f;
+  background: var(--color-mint);
+  color: var(--color-forest);
+}
+
+@layer base {
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
 }
 
 input[type="number"] {
@@ -63,52 +80,12 @@ input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
 }
 
+.numeric {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
 #api-contract {
   scroll-margin-top: 5.5rem;
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes stem-grow {
-  from {
-    transform: scaleY(0.25);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-rise {
-  animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-float {
-  animation: float-y 5.5s ease-in-out infinite;
-}
-
-.animate-stem {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: stem-grow 0.9s ease-in-out infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -116,11 +93,12 @@ input[type="number"]::-webkit-inner-spin-button {
     scroll-behavior: auto;
   }
 
-  .animate-rise,
-  .animate-float,
-  .animate-stem,
-  .animate-spin,
-  .animate-pulse {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

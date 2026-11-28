@@ -3,34 +3,26 @@ import { useApiStatus } from '../../hooks/useApiStatus'
 
 const COPY = {
   checking: 'Checking API',
-  online: 'Flask API connected',
-  offline: 'Flask API offline',
+  online: 'API connected',
+  offline: 'API offline',
 }
 
-export default function ApiStatusPill({ tone = 'light' }) {
+export default function ApiStatusPill() {
   const { status, refresh } = useApiStatus()
-  const dark = tone === 'dark'
-  const dot =
-    status === 'online' ? 'bg-mint' : status === 'checking' ? 'bg-beige animate-pulse' : 'bg-sand'
+  const dot = status === 'online' ? 'bg-sprout' : status === 'checking' ? 'bg-beige' : 'bg-clay'
 
   return (
-    <div
-      className={`inline-flex items-center gap-2 rounded-full py-1 pr-1 pl-3 text-xs font-medium ${
-        dark ? 'bg-white/10 text-mist' : 'border border-beige bg-paper text-soil'
-      }`}
-    >
-      <span className={`size-2 rounded-full ${dot} ${status === 'online' ? 'animate-pulse' : ''}`} aria-hidden="true" />
+    <div className="inline-flex items-center gap-2 rounded-full border border-beige bg-paper py-1 pr-1 pl-3 text-sm font-medium text-soil">
+      <span className={`size-2 rounded-full ${dot}`} aria-hidden="true" />
       <span>{COPY[status]}</span>
       <button
         type="button"
         onClick={refresh}
         disabled={status === 'checking'}
-        className={`grid size-7 place-items-center rounded-full transition disabled:opacity-50 ${
-          dark ? 'text-mint hover:bg-white/10' : 'text-leaf hover:bg-mist'
-        }`}
+        className="grid size-9 place-items-center rounded-full text-leaf transition-colors hover:bg-mist disabled:opacity-50"
         aria-label="Check the prediction service again"
       >
-        <RotateCcw size={13} className={status === 'checking' ? 'animate-spin' : ''} />
+        <RotateCcw size={14} className={status === 'checking' ? 'animate-spin' : ''} />
       </button>
     </div>
   )

@@ -23,14 +23,14 @@ export default function RecommendationForm({
       onSubmit={handleSubmit}
       noValidate
       aria-busy={loading}
-      className="rounded-[28px] border border-beige bg-paper p-5 shadow-[0_18px_40px_-30px_rgba(16,38,31,0.55)] sm:p-7"
+      className="rounded-2xl border border-beige bg-paper p-5 sm:p-7"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl text-canopy">Field measurements</h2>
           <p className="mt-1 text-sm text-soil">All seven values are required. Units sit inside each field.</p>
         </div>
-        <p className="text-sm font-medium text-leaf">
+        <p className="numeric text-sm font-medium text-leaf">
           {completedCount} of {FEATURES.length} entered
         </p>
       </div>

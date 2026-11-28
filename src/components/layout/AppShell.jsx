@@ -46,23 +46,23 @@ export default function AppShell() {
   }, [page.label])
 
   return (
-    <div className="min-h-svh bg-cream text-ink bg-[radial-gradient(rgba(27,67,50,0.045)_0.7px,transparent_0.7px)] bg-[length:18px_18px] lg:grid lg:grid-cols-[17.75rem_minmax(0,1fr)]">
+    <div className="min-h-svh bg-cream text-ink lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-canopy focus:px-4 focus:py-2 focus:text-sm focus:text-cream"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-canopy focus:px-4 focus:py-2 focus:text-sm focus:text-cream"
       >
         Skip to content
       </a>
       <Sidebar open={menuOpen} onClose={() => setOpen(false)} />
       <div className="min-w-0">
         <TopBar open={menuOpen} onMenu={() => setOpen(true)} />
-        <main id="main" className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div key={location.pathname} className="animate-rise mx-auto max-w-6xl">
+        <main id="main" className="px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+          <div className="mx-auto max-w-5xl">
             <Outlet />
           </div>
         </main>
-        <footer className="px-4 pb-8 text-center text-xs text-soil sm:px-6 lg:px-8">
-          Smart Crop Recommendation System · Front end prepared for a Python Flask model service
+        <footer className="px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-sm text-soil sm:px-6 lg:px-10">
+          Predictions come from the Flask model. This page does not invent a crop.
         </footer>
       </div>
     </div>
